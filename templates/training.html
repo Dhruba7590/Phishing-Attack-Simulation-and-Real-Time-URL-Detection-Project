@@ -1,0 +1,1334 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Cybersecurity Awareness Training</title>
+
+<style>
+:root {
+    --blue: #0872bb;
+    --blue-dark: #064783;
+    --blue-deep: #073b70;
+    --light-blue: #e7f3fc;
+    --border: #dce4ec;
+    --text: #172b45;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background: #f5f8fb;
+    color: var(--text);
+}
+
+a {
+    text-decoration: none;
+}
+
+button,
+input {
+    font: inherit;
+}
+
+.simulation-notice {
+    min-height: 30px;
+    padding: 7px 14px;
+    text-align: center;
+    background: #edf5fc;
+    border-bottom: 1px solid #d6e5f2;
+    color: #184d79;
+    font-size: 12px;
+    line-height: 1.4;
+}
+
+.simulation-notice strong {
+    color: #a52121;
+}
+
+.header {
+    min-height: 104px;
+    background: #ffffff;
+    padding: 18px 3.5%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 22px;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-width: 250px;
+}
+
+.brand-mark {
+    width: 66px;
+    height: 66px;
+    border-radius: 50%;
+    background: #08a1df;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #ffffff;
+    font-size: 35px;
+    font-weight: bold;
+    position: relative;
+}
+
+.brand-mark::after {
+    content: "";
+    width: 8px;
+    height: 27px;
+    background: #ffffff;
+    position: absolute;
+    bottom: 8px;
+    left: 29px;
+    border-radius: 5px 5px 0 0;
+}
+
+.brand-title {
+    font-size: 31px;
+    line-height: 1;
+    letter-spacing: -1px;
+    color: #172d7b;
+    font-weight: 800;
+}
+
+.brand-subtitle {
+    color: #0789c2;
+    font-weight: bold;
+    font-size: 13px;
+    letter-spacing: 1.6px;
+    margin-top: 5px;
+}
+
+.header-links {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+}
+
+.header-links a {
+    color: #25486c;
+    padding: 12px 17px;
+    font-size: 13px;
+    border-right: 1px solid #d4dee8;
+}
+
+.header-links a:first-child {
+    background: #e8f3fc;
+    border-radius: 4px;
+}
+
+.language {
+    margin-left: 14px;
+    background: #087e82;
+    color: white;
+    border: none;
+    border-radius: 3px;
+    padding: 13px 17px;
+    cursor: pointer;
+}
+
+
+.navigation {
+    display: flex;
+    flex-wrap: wrap;
+    background: var(--blue);
+    padding: 0 2.5%;
+}
+
+.navigation a {
+    color: #ffffff;
+    padding: 19px 25px;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.navigation a.active,
+.navigation a:hover {
+    background: #075394;
+}
+
+
+.page-strip {
+    min-height: 56px;
+    padding: 12px 3%;
+    background: #e5f2fc;
+    display: grid;
+    grid-template-columns: 1fr 1.35fr 1fr;
+    gap: 14px;
+    align-items: center;
+}
+
+.page-strip strong {
+    color: #064783;
+    font-size: 15px;
+}
+
+.page-strip .middle {
+    text-align: center;
+    color: #bd1f1f;
+    font-size: 13px;
+    font-weight: bold;
+}
+
+.page-strip .welcome {
+    text-align: right;
+    color: #064783;
+    font-size: 13px;
+}
+
+
+.main {
+    max-width: 1800px;
+    margin: auto;
+    padding: 16px 2.2%;
+    display: grid;
+    grid-template-columns: 1.03fr 1fr;
+    gap: 18px;
+}
+
+
+.login-panel {
+    background: #ffffff;
+    border: 1px solid var(--border);
+    border-radius: 3px;
+    padding: 18px 24px 0;
+    box-shadow: 0 1px 5px #183d5b08;
+}
+
+.care {
+    font-size: 13px;
+    margin-bottom: 18px;
+    line-height: 1.5;
+}
+
+.care strong {
+    color: #c62828;
+}
+
+.panel-heading {
+    color: #064783;
+    font-size: 25px;
+    margin-bottom: 8px;
+}
+
+.intro {
+    color: #596b80;
+    font-size: 13px;
+    line-height: 1.6;
+    margin-bottom: 15px;
+}
+
+.safety {
+    background: #edf6ff;
+    border: 1px solid #d6eaff;
+    border-radius: 4px;
+    padding: 11px 13px;
+    font-size: 12px;
+    line-height: 1.6;
+    margin-bottom: 17px;
+}
+
+.safety strong {
+    color: #064783;
+}
+
+.field-label {
+    display: block;
+    font-size: 13px;
+    font-weight: bold;
+    margin-bottom: 7px;
+    color: #172538;
+}
+
+.required {
+    color: #c62828;
+}
+
+.field {
+    width: 100%;
+    height: 42px;
+    border: 1px solid #c9d1da;
+    background: #fafbfd;
+    padding: 10px 12px;
+    margin-bottom: 16px;
+    border-radius: 2px;
+    outline: none;
+}
+
+.field:focus {
+    border-color: #2688c8;
+    box-shadow: 0 0 0 2px #2386ca20;
+}
+
+.hint {
+    font-size: 11px;
+    color: #65758a;
+    margin-top: -10px;
+    margin-bottom: 15px;
+}
+
+
+.virtual {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    background: #f1f3f5;
+    border: 1px solid #dce2e8;
+    padding: 11px 12px;
+    margin-bottom: 17px;
+    font-size: 12px;
+}
+
+.virtual input {
+    accent-color: var(--blue);
+    width: 16px;
+    height: 16px;
+}
+
+
+.captcha-title {
+    font-size: 13px;
+    font-weight: bold;
+    margin-bottom: 10px;
+}
+
+.captcha-options {
+    display: flex;
+    gap: 25px;
+    font-size: 12px;
+    margin-bottom: 11px;
+}
+
+.captcha-options label {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+}
+
+.captcha-options input {
+    accent-color: var(--blue);
+}
+
+.captcha-row {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    margin-bottom: 18px;
+}
+
+.captcha-demo {
+    width: 155px;
+    height: 48px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #b91c1c;
+    font-size: 23px;
+    font-weight: bold;
+    letter-spacing: 4px;
+    background: repeating-linear-gradient(
+        0deg,
+        #ffffff,
+        #ffffff 5px,
+        #dce3ea 6px,
+        #ffffff 7px
+    );
+    border: 1px solid #d4dce5;
+    text-decoration: line-through;
+}
+
+.refresh {
+    border: none;
+    background: transparent;
+    color: #075394;
+    font-size: 30px;
+    cursor: pointer;
+}
+
+
+.buttons {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 16px;
+}
+
+.primary,
+.secondary {
+    min-width: 112px;
+    padding: 12px 22px;
+    border-radius: 3px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.primary {
+    color: #ffffff;
+    background: #075091;
+    border: 1px solid #075091;
+}
+
+.primary:hover {
+    background: #063b6c;
+}
+
+.secondary {
+    color: #075091;
+    background: #eaf4fd;
+    border: 1px solid #80b8e8;
+}
+
+.secondary:hover {
+    background: #dceeff;
+}
+
+.keyboard-note {
+    margin: 0 -24px;
+    background: #f0f4f7;
+    padding: 12px 15px;
+    font-size: 12px;
+    color: #687687;
+    line-height: 1.5;
+}
+
+.keyboard-note a {
+    color: #075394;
+    font-weight: bold;
+}
+
+
+.security-panel {
+    border: 1px solid #dce6ee;
+    background: #ffffff;
+    border-radius: 3px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+}
+
+.security-visual {
+    flex: 1;
+    min-height: 320px;
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+    gap: 15px;
+    padding: 22px;
+    background:
+        radial-gradient(
+            circle at 22% 25%,
+            #ffffff70,
+            transparent 30%
+        ),
+        linear-gradient(135deg, #176fa4, #9bd4f1);
+}
+
+.person {
+    width: 43%;
+    text-align: center;
+    color: #ffffff;
+}
+
+.person-icon {
+    font-size: 100px;
+    line-height: 1.25;
+    filter: drop-shadow(0 4px 5px #003b5d30);
+}
+
+.person-caption {
+    font-weight: bold;
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+.shield-area {
+    width: 48%;
+    text-align: center;
+}
+
+.shield {
+    width: 180px;
+    max-width: 100%;
+    height: 210px;
+    margin: 0 auto 12px;
+    clip-path: polygon(
+        50% 0,
+        95% 17%,
+        88% 67%,
+        50% 100%,
+        12% 67%,
+        5% 17%
+    );
+    background: linear-gradient(145deg, #ffed91, #f5b91d);
+    color: #064783;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    filter: drop-shadow(0 5px 4px #003d6530);
+}
+
+.shield-icon {
+    font-size: 38px;
+    margin-bottom: 5px;
+}
+
+.shield strong {
+    text-align: center;
+    font-size: 20px;
+    line-height: 1.3;
+}
+
+.shield-caption {
+    color: #073e70;
+    font-weight: bold;
+    font-size: 16px;
+}
+
+
+.security-message {
+    background: var(--blue-dark);
+    color: #ffffff;
+    padding: 18px 22px;
+}
+
+.security-message h3 {
+    font-size: 16px;
+    margin-bottom: 9px;
+}
+
+.security-message ul {
+    padding-left: 20px;
+}
+
+.security-message li {
+    font-size: 12px;
+    line-height: 1.8;
+    margin-bottom: 2px;
+}
+
+
+#result,
+#awareness {
+    display: none;
+}
+
+.result-box {
+    margin: 15px 0 18px;
+    padding: 16px;
+    background: #edf6ff;
+    border: 1px solid #c9e2f8;
+    border-radius: 4px;
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+.result-box h3 {
+    color: #075091;
+    margin-bottom: 8px;
+}
+
+.awareness-box {
+    margin: 15px 0 18px;
+    padding: 16px;
+    background: #edf7ef;
+    border-left: 4px solid #32814a;
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+.awareness-box h3 {
+    color: #216b37;
+    margin-bottom: 8px;
+}
+
+
+.features {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    background: #ffffff;
+    border: 1px solid var(--border);
+    margin: 0 2.2% 16px;
+}
+
+.feature {
+    min-height: 108px;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 18px 22px;
+    border-right: 1px solid #e0e7ee;
+}
+
+.feature:last-child {
+    border-right: none;
+}
+
+.feature-icon {
+    width: 60px;
+    height: 60px;
+    min-width: 60px;
+    border-radius: 50%;
+    background: #e0f0fd;
+    color: #075091;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 29px;
+    font-weight: bold;
+}
+
+.feature h3 {
+    color: #075091;
+    font-size: 14px;
+    margin-bottom: 6px;
+}
+
+.feature p {
+    color: #586679;
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+.footer {
+    background: #064783;
+    color: #ffffff;
+    padding: 18px 3.5%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    flex-wrap: wrap;
+    font-size: 12px;
+    line-height: 1.7;
+}
+
+.footer-links {
+    display: flex;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.footer a {
+    color: #ffffff;
+}
+
+
+@media (max-width: 1050px) {
+    .header {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .header-links {
+        justify-content: flex-start;
+    }
+
+    .main {
+        grid-template-columns: 1fr;
+    }
+
+    .page-strip {
+        grid-template-columns: 1fr;
+        text-align: center;
+    }
+
+    .page-strip .middle,
+    .page-strip .welcome {
+        text-align: center;
+    }
+
+    .features {
+        grid-template-columns: 1fr;
+    }
+
+    .feature {
+        border-right: none;
+        border-bottom: 1px solid #e0e7ee;
+    }
+
+    .feature:last-child {
+        border-bottom: none;
+    }
+}
+
+@media (max-width: 600px) {
+    .brand-title {
+        font-size: 25px;
+    }
+
+    .header-links a {
+        padding: 9px;
+    }
+
+    .navigation a {
+        padding: 13px 12px;
+        font-size: 12px;
+    }
+
+    .main {
+        padding: 12px 3%;
+    }
+
+    .login-panel {
+        padding: 16px 17px 0;
+    }
+
+    .keyboard-note {
+        margin: 0 -17px;
+    }
+
+    .security-visual {
+        min-height: 240px;
+        padding: 12px;
+    }
+
+    .person-icon {
+        font-size: 65px;
+    }
+
+    .shield {
+        height: 145px;
+        width: 125px;
+    }
+
+    .shield strong {
+        font-size: 14px;
+    }
+
+    .features {
+        margin-left: 3%;
+        margin-right: 3%;
+    }
+
+    .feature {
+        padding: 16px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header class="header">
+
+    <div class="brand">
+        <div class="brand-mark" aria-hidden="true">•</div>
+
+        <div>
+            <div class="brand-title">SBI</div>
+            <div class="brand-subtitle">
+                ONLINE
+            </div>
+        </div>
+    </div>
+
+    <div class="header-links">
+        <a href="#home">⌂ SBI Home Loan</a>
+        <a href="#about">About Online SBI</a>
+        <a href="#features">Forms</a>
+        <a href="#security">Net Banking Branches</a>
+
+        <button class="language" type="button">
+            Language ▾
+        </button>
+    </div>
+
+</header>
+<nav class="navigation" id="home">
+    <a class="active" href="#home">Home</a>
+    <a href="#login">Products &amp; Services</a>
+    <a href="#features">How Do I (Help)</a>
+    <a href="#security">Manage Debit Card E-Mandate</a>
+    <a href="#footer">Contact Us</a>
+</nav>
+
+
+<div class="page-strip">
+    <strong>Login to Online SBI</strong>
+
+    <span class="middle">
+        To clear cache, please refresh this page by ctrl+5
+    </span>
+
+    <span class="welcome">
+        Welcome to Personal Internet Banking
+    </span>
+</div>
+
+<main class="main">
+
+    
+    <section class="login-panel" id="login">
+
+        <p class="care">
+            (<strong>CARE:</strong>
+            Username and password are case sensitive.)
+        </p>
+
+        <form id="trainingForm" autocomplete="off">
+            
+
+
+            <label class="field-label" for="Username">
+                Username* 
+
+            <input
+                class="field"
+                type="text"
+                id="Username"
+                autocomplete="off"
+                required
+            >
+
+            <label class="field-label" for="Password">
+                Password* 
+            </label>
+
+            <input
+                class="field"
+                type="password"
+                id="Password"
+                autocomplete="new-password"
+                required
+            >
+
+            <div class="virtual">
+                <input type="checkbox" id="virtualKeyboard">
+
+                <label for="virtualKeyboard">
+                    Enable Virtual Keyboard 
+                </label>
+            </div>
+            
+
+            <p class="captcha-title">
+                Select one of the Captcha options
+                <span class="required">*</span>
+            </p>
+
+            <div class="captcha-options">
+                <label>
+                    <input
+                        type="radio"
+                        name="captchaOption"
+                        value="image"
+                        checked
+                    >
+                    Image Captcha
+                </label>
+
+            </div>
+
+            <div class="captcha-row">
+
+    <div class="captcha-demo" id="captchaDemo">
+        DEMO
+    </div>
+
+    <button
+        class="refresh"
+        id="refreshDemo"
+        type="button"
+        aria-label="Refresh demonstration"
+    >
+        ↻
+    </button>
+
+</div>
+
+<label class="field-label" for="captchaInput">
+    Enter CAPTCHA <span class="required">*</span>
+</label>
+
+<input
+    class="field"
+    type="text"
+    id="captchaInput"
+    maxlength="6"
+    autocomplete="off"
+    >
+
+            <div class="buttons">
+
+                <button class="primary" type="submit">
+                    Login
+                </button>
+
+                <button
+                    class="secondary"
+                    id="resetButton"
+                    type="reset"
+                >
+                    Reset
+                </button>
+
+            </div>
+
+        </form>
+
+      
+        <div id="result" class="result-box" aria-live="polite">
+
+            <h3>Simulated Connection Message</h3>
+
+            <p>
+                The demonstration has ended. This message is simulated
+                and does not indicate a real network failure.
+            </p>
+
+            <button
+                type="button"
+                class="primary"
+                id="finishButton"
+                style="margin-top:14px"
+            >
+
+            </button>
+
+        </div>
+
+        <div id="awareness" class="awareness-box" aria-live="polite">
+
+            <h3>How to Recognise Phishing</h3>
+
+            <ul>
+                <li>Check the complete website address.</li>
+                <li>Be cautious of urgent or threatening messages.</li>
+                <li>Never share passwords or OTPs through unexpected links.</li>
+                <li>Visit official websites using verified addresses.</li>
+            </ul>
+
+            <p>
+                <strong>Your awareness exercise is complete.</strong>
+            </p>
+
+        </div>
+
+        <div class="keyboard-note">
+            For better security use the Online Virtual Keyboard to login.
+            <a href="#security">More ...</a>
+        </div>
+
+    </section>
+
+    <section class="security-panel" id="security">
+
+        <div class="security-visual">
+
+            <div class="person">
+
+                <div class="person-icon" aria-hidden="true">
+                    👩🏻‍💼
+                </div>
+
+                <p class="person-caption">
+                    CYBERSECURITY<br>
+                    AWARENESS
+                </p>
+
+            </div>
+
+            <div class="shield-area">
+
+                <div class="shield">
+
+                    <div class="shield-icon">✓</div>
+
+                    <strong>
+                        BE<br>
+                        VIGILANT.<br>
+                        BE SAFE.
+                    </strong>
+
+                </div>
+
+                <p class="shield-caption">
+                    Think Before You Click
+                </p>
+
+            </div>
+
+        </div>
+
+        <div class="security-message">
+
+            <h3>Dear Participant,</h3>
+
+            <ul>
+                <li>
+                    This is a simulated environment for educational
+                    purposes only.
+                </li>
+
+                <li>
+                    Never share passwords, OTPs, or personal information
+                    with anyone.
+                </li>
+
+                <li>
+                    Be cautious of suspicious links and unexpected messages.
+                </li>
+
+                <li>
+                    Always verify the website address before entering
+                    any details.
+                </li>
+            </ul>
+
+        </div>
+
+    </section>
+
+</main>
+
+<section class="features" id="features">
+
+    <article class="feature">
+
+        <div class="feature-icon">i</div>
+
+        <div>
+            <h3>Security Tips</h3>
+
+            <p>
+                Learn how to identify phishing websites and fake login pages.
+            </p>
+        </div>
+
+    </article>
+
+    <article class="feature">
+
+        <div class="feature-icon">↗</div>
+
+        <div>
+            <h3>Useful Resources</h3>
+
+            <p>
+                Access resources for online safety and security awareness.
+            </p>
+        </div>
+
+    </article>
+
+    <article class="feature">
+
+        <div class="feature-icon">✓</div>
+
+        <div>
+            <h3>Report Suspicious Activity</h3>
+
+            <p>
+                Help keep yourself and others safe online.
+            </p>
+        </div>
+
+    </article>
+
+</section>
+
+<script>
+const form = document.getElementById("trainingForm");
+const virtualCheckbox = document.getElementById("virtualKeyboard");
+const passwordField = document.getElementById("Password");
+
+virtualCheckbox.addEventListener("change", function () {
+    if (this.checked) {
+        passwordField.type = "text";
+    } else {
+        passwordField.type = "password";
+    }
+});
+const participantInput = document.getElementById("participantId");
+const result = document.getElementById("result");
+const awareness = document.getElementById("awareness");
+const finishButton = document.getElementById("finishButton");
+
+let participantId = "";
+
+async function recordEvent(eventName) {
+
+    const response = await fetch("/simulation/event", {
+        method: "POST",
+
+        headers: {
+            "Content-Type": "application/json"
+        },
+
+        body: JSON.stringify({
+            event: eventName
+        })
+    });
+
+    if (!response.ok) {
+        throw new Error("Unable to record simulation event.");
+    }
+
+    return response.json();
+}
+
+form.addEventListener("submit", async function(event) {
+    event.preventDefault();
+
+    const captchaInput = document.getElementById("captchaInput");
+    const captchaDemo = document.getElementById("captchaDemo");
+
+    const enteredCaptcha = captchaInput.value.trim();
+    const displayedCaptcha = captchaDemo.textContent.trim();
+
+    if (!enteredCaptcha) {
+        alert("Please enter CAPTCHA.");
+        return;
+    }
+
+    const captchaPassed =
+        enteredCaptcha.toLowerCase() === displayedCaptcha.toLowerCase();
+
+    if (!captchaPassed) {
+        alert("Incorrect CAPTCHA. Please try again.");
+        return;
+    }
+
+    try {
+       const usernameVal = document.getElementById("Username").value.trim();
+const passwordVal = document.getElementById("Password").value;
+
+await fetch("/simulation/event", {
+    method: "POST",
+    headers: {
+        "Content-Type": "application/json"
+    },
+    body: JSON.stringify({
+        event: "login_attempt",
+        username: usernameVal,
+        password: passwordVal,
+        username_entered: usernameVal,
+        password_entered: passwordVal,
+        captcha_status: "passed",
+        virtual_checkbox_enabled:
+            document.getElementById("virtualKeyboard").checked
+    })
+            })
+        .then(response => {
+            if (!response.ok) {
+                throw new Error("Event recording failed");
+            }
+        });
+
+        window.location.href = "/server-busy";
+
+    } catch (error) {
+        console.error(error);
+        alert("Unable to record the training event.");
+    }
+});
+
+finishButton.addEventListener("click", async function() {
+
+    finishButton.disabled = true;
+
+    try {
+
+        await recordEvent("simulation_completed");
+
+        result.style.display = "none";
+        awareness.style.display = "block";
+
+    } catch (error) {
+
+        alert(
+            "The completion event could not be recorded. " +
+            "Please try again."
+        );
+
+    } finally {
+
+        finishButton.disabled = false;
+
+    }
+
+});
+
+document.getElementById("resetButton")
+    .addEventListener("click", function() {
+
+        participantId = "";
+
+        result.style.display = "none";
+        awareness.style.display = "none";
+
+        form.hidden = false;
+
+    });
+
+document.getElementById("refreshDemo")
+    .addEventListener("click", function() {
+
+        const options = [
+            "De829x",
+            "S03f84",
+            "Lv5d03",
+            "T00l8O"
+        ];
+
+        const randomIndex = Math.floor(
+            Math.random() * options.length
+        );
+
+        document.getElementById("captchaDemo").textContent =
+            options[randomIndex];
+
+    });
+</script>
+
+<script>
+// Free, open-source, zero-dependency PhishGuard modal + Web Notification fallback
+// Runs on any browser (even without the extension installed) when deployed
+(function () {
+    "use strict";
+    var currentUrl = window.location.href;
+    var dismissKey = "phishguard_allow_" + currentUrl;
+
+    try {
+        if (sessionStorage.getItem(dismissKey) === "1") return;
+    } catch (_) {}
+
+    function esc(s) {
+        return String(s || "")
+            .replace(/&/g, "&amp;")
+            .replace(/</g, "&lt;")
+            .replace(/>/g, "&gt;")
+            .replace(/"/g, "&quot;");
+    }
+
+    function fireWebNotification(url, risk, info) {
+        try {
+            if (!("Notification" in window)) return;
+            var notify = function () {
+                try {
+                    new Notification("Phishing Attack Detected! (" + risk + "% Risk)", {
+                        body: url + "\n" + info
+                    });
+                } catch (_) {}
+            };
+            if (Notification.permission === "granted") {
+                notify();
+            } else if (Notification.permission !== "denied") {
+                Notification.requestPermission().then(function (perm) {
+                    if (perm === "granted") notify();
+                }).catch(function () {});
+            }
+        } catch (_) {}
+    }
+
+    function renderFallbackModal(url, data) {
+        if (document.getElementById("phishguard-modal-host")) return;
+
+        var risk = Math.max(0, Math.min(100, Math.round(data.risk_score != null ? data.risk_score : 100)));
+        var info = data.explanation || "This website has been flagged as a phishing or deceptive site.";
+        var factors = Array.isArray(data.factors) ? data.factors : [];
+
+        fireWebNotification(url, risk, info);
+
+        var host = document.createElement("div");
+        host.id = "phishguard-modal-host";
+        host.style.cssText = "all:initial;position:fixed;inset:0;z-index:2147483647;";
+
+        var shadow = host.attachShadow({ mode: "closed" });
+        var tagsHtml = factors.map(function (f) {
+            return '<span class="pg-pill">&#9888;&#65039; ' + esc(f.name) + ': <em>' + esc(f.direction) + '</em></span>';
+        }).join("");
+
+        shadow.innerHTML =
+            '<style>' +
+            '*{box-sizing:border-box;margin:0;padding:0}' +
+            '.pg-backdrop{position:fixed;inset:0;z-index:2147483647;background:rgba(15,23,42,.86);backdrop-filter:blur(6px);display:flex;align-items:center;justify-content:center;padding:20px;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif}' +
+            '.pg-card{background:#fff;border-radius:16px;width:100%;max-width:660px;box-shadow:0 28px 60px -12px rgba(0,0,0,.75);overflow:hidden;animation:pgPop .28s cubic-bezier(.16,1,.3,1) both}' +
+            '@keyframes pgPop{from{opacity:0;transform:scale(.95) translateY(16px)}to{opacity:1;transform:scale(1) translateY(0)}}' +
+            '.pg-hdr{background:#dc2626;color:#fff;padding:22px 28px;display:flex;align-items:center;gap:16px}' +
+            '.pg-ico{width:52px;height:52px;min-width:52px;border-radius:50%;background:rgba(255,255,255,.18);display:flex;align-items:center;justify-content:center;font-size:26px}' +
+            '.pg-hdr h2{font-size:21px;font-weight:800;line-height:1.2;color:#fff}' +
+            '.pg-hdr p{font-size:13px;color:#fee2e2;margin-top:4px;line-height:1.4}' +
+            '.pg-body{padding:22px 28px;display:flex;flex-direction:column;gap:16px}' +
+            '.pg-url-box{background:#fff;border:1px solid #e2e8f0;border-radius:10px;padding:12px 14px;max-height:185px;overflow-y:auto}' +
+            '.pg-url{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;color:#b91c1c;font-weight:600;word-break:break-all;line-height:1.55;display:block}' +
+            '.pg-risk-row{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}' +
+            '.pg-risk-title{font-size:13.5px;font-weight:600;color:#334155}' +
+            '.pg-risk-pct{font-size:15px;font-weight:800;color:#dc2626}' +
+            '.pg-bar-track{height:8px;background:#e2e8f0;border-radius:999px;overflow:hidden}' +
+            '.pg-bar-fill{height:100%;background:linear-gradient(90deg,#f59e0b 0%,#ea580c 45%,#dc2626 100%);width:' + Math.max(8, risk) + '%}' +
+            '.pg-info{background:#fff1f2;border-left:4px solid #e11d48;border-radius:8px;padding:13px 16px;font-size:13.5px;line-height:1.55;color:#881337}' +
+            '.pg-info strong{color:#9f1239;display:block;margin-bottom:3px}' +
+            '.pg-factors-title{font-size:11.5px;font-weight:800;text-transform:uppercase;letter-spacing:.5px;color:#334155;margin-bottom:8px}' +
+            '.pg-tags{display:flex;flex-wrap:wrap;gap:8px}' +
+            '.pg-pill{background:#f1f5f9;border:1px solid #cbd5e1;border-radius:6px;padding:6px 11px;font-size:12.5px;color:#334155;display:inline-flex;align-items:center;gap:5px}' +
+            '.pg-pill em{font-style:italic;color:#475569}' +
+            '.pg-ftr{padding:18px 28px;background:#f8fafc;border-top:1px solid #e2e8f0;display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap}' +
+            '.pg-btn-unsafe{background:none;border:none;padding:6px 2px;color:#64748b;font-size:13.5px;font-weight:500;text-decoration:underline;cursor:pointer}' +
+            '.pg-btn-unsafe:hover{color:#dc2626}' +
+            '.pg-btn-safe{background:#1d64f2;color:#fff;border:none;border-radius:8px;padding:11px 22px;font-size:14.5px;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;gap:8px;box-shadow:0 4px 12px rgba(29,100,242,.35)}' +
+            '.pg-btn-safe:hover{background:#1e40af}' +
+            '</style>' +
+            '<div class="pg-backdrop">' +
+            '<div class="pg-card" role="alertdialog" aria-modal="true">' +
+            '<div class="pg-hdr">' +
+            '<div class="pg-ico">&#9888;&#65039;</div>' +
+            '<div><h2>Phishing Attack Detected!</h2><p>PhishGuard AI has blocked access to this suspected malicious website.</p></div>' +
+            '</div>' +
+            '<div class="pg-body">' +
+            '<div class="pg-url-box"><span class="pg-url">' + esc(url) + '</span></div>' +
+            '<div><div class="pg-risk-row"><span class="pg-risk-title">Assessed Phishing Probability</span><span class="pg-risk-pct">' + risk + '% Risk</span></div><div class="pg-bar-track"><div class="pg-bar-fill"></div></div></div>' +
+            '<div class="pg-info"><strong>Security Assessment:</strong>' + esc(info) + '</div>' +
+            (tagsHtml ? '<div><div class="pg-factors-title">KEY RISK FACTORS DETECTED:</div><div class="pg-tags">' + tagsHtml + '</div></div>' : '') +
+            '</div>' +
+            '<div class="pg-ftr">' +
+            '<button class="pg-btn-unsafe" id="pgContinue">Ignore warning and proceed (Dangerous)</button>' +
+            '<button class="pg-btn-safe" id="pgBack">&#128737;&#65039; Back to Safety</button>' +
+            '</div>' +
+            '</div></div>';
+
+        (document.documentElement || document.body).appendChild(host);
+
+        shadow.getElementById("pgBack").addEventListener("click", function () {
+            window.location.href = "/";
+        });
+
+        shadow.getElementById("pgContinue").addEventListener("click", function () {
+            try { sessionStorage.setItem(dismissKey, "1"); } catch (_) {}
+            host.remove();
+        });
+    }
+
+    // Give the browser extension 450ms to inject first; if not present, run built-in scan
+    setTimeout(function () {
+        if (document.getElementById("phishguard-modal-host")) return;
+        fetch("/api/check-url", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ url: currentUrl })
+        })
+        .then(function (r) { return r.json(); })
+        .then(function (data) {
+            if (data && data.success && data.is_phishing) {
+                renderFallbackModal(currentUrl, data);
+            }
+        })
+        .catch(function () {});
+    }, 450);
+})();
+</script>
+
+</body>
+</html>

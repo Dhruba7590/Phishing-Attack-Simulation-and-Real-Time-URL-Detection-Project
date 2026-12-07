@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PhishGuard</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;
+  background:#f1f5f9;width:360px;padding:12px;
+  display:flex;flex-direction:column;gap:10px;
+}
+
+.hdr{display:flex;justify-content:space-between;align-items:center;padding-bottom:8px;border-bottom:1px solid #e2e8f0}
+.brand{display:flex;align-items:center;gap:8px}
+.brand h1{font-size:15px;font-weight:800;color:#0f172a}
+.brand small{font-size:10px;color:#64748b;display:block}
+
+.status{font-size:11px;font-weight:700;padding:4px 9px;border-radius:999px;display:flex;align-items:center;gap:5px;white-space:nowrap}
+.status.on {background:#ecfdf5;color:#047857}
+.status.off{background:#fef2f2;color:#b91c1c}
+.status.chk{background:#f1f5f9;color:#64748b}
+.dot{display:inline-block;width:8px;height:8px;border-radius:50%}
+.dot.on {background:#10b981;box-shadow:0 0 5px #10b981}
+.dot.off{background:#ef4444}
+.dot.chk{background:#94a3b8}
+
+.card{background:#fff;border:1px solid #e2e8f0;border-radius:10px;padding:12px;box-shadow:0 1px 3px rgba(0,0,0,.05)}
+.lbl{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.5px;color:#64748b;margin-bottom:5px}
+.url-preview{font-family:monospace;font-size:11px;color:#334155;background:#f8fafc;padding:6px 8px;border-radius:6px;word-break:break-all;max-height:40px;overflow:hidden;margin-bottom:8px}
+
+.result{background:#f8fafc;border:1px solid #e2e8f0;border-radius:8px;padding:10px;display:flex;flex-direction:column;gap:6px}
+.result.hidden{display:none}
+.result-row{display:flex;justify-content:space-between;align-items:center}
+.badge{font-size:11px;font-weight:700;padding:3px 8px;border-radius:5px;text-transform:uppercase}
+.badge.safe {background:#dcfce7;color:#15803d}
+.badge.phish{background:#fee2e2;color:#b91c1c}
+.badge.gray {background:#f1f5f9;color:#64748b}
+.risk-num{font-size:12px;font-weight:800}
+.bar-track{height:6px;background:#e2e8f0;border-radius:999px;overflow:hidden}
+.bar-fill{height:100%;background:linear-gradient(90deg,#10b981,#f59e0b,#ef4444);transition:width .3s}
+.explain{font-size:11px;color:#475569;line-height:1.4}
+.tags{display:flex;flex-wrap:wrap;gap:4px}
+.tag{background:#e2e8f0;font-size:10px;padding:2px 6px;border-radius:4px;color:#334155}
+
+.actions{display:flex;flex-direction:column;gap:5px;padding-top:7px;border-top:1px dashed #cbd5e1;margin-top:4px}
+.actions.hidden{display:none}
+.btn-leave{background:#2563eb;color:#fff;border:none;border-radius:7px;padding:9px 10px;font-size:12px;font-weight:700;cursor:pointer}
+.btn-leave:hover{background:#1d4ed8}
+.btn-warn{background:#fee2e2;color:#b91c1c;border:1px solid #fca5a5;border-radius:7px;padding:7px 10px;font-size:11px;font-weight:700;cursor:pointer}
+.btn-warn:hover{background:#fca5a5}
+
+.row{display:flex;gap:6px;margin-bottom:7px}
+.row input{flex:1;padding:7px 10px;font-size:12px;border:1px solid #cbd5e1;border-radius:7px;outline:none}
+.row input:focus{border-color:#2563eb;box-shadow:0 0 0 2px rgba(37,99,235,.15)}
+.scan-btn{background:#2563eb;color:#fff;border:none;border-radius:7px;padding:0 14px;font-size:12px;font-weight:700;cursor:pointer}
+.scan-btn:disabled{opacity:.55;cursor:not-allowed}
+.save-btn{background:#0f172a;color:#fff;border:none;border-radius:7px;padding:0 12px;font-size:11px;font-weight:700;cursor:pointer}
+.hint{font-size:10px;color:#64748b}
+</style>
+</head>
+<body>
+
+<div class="hdr">
+  <div class="brand">
+    <span style="font-size:22px">🛡️</span>
+    <div><h1>PhishGuard AI</h1><small>Cross-Browser Phishing Shield</small></div>
+  </div>
+  <div class="status chk" id="st">
+    <span class="dot chk" id="stDot"></span>
+    <span id="stTxt">Checking…</span>
+  </div>
+</div>
+
+<!-- Active Tab -->
+<div class="card">
+  <div class="lbl">Active Tab Status</div>
+  <div class="url-preview" id="tabUrl">—</div>
+  <div class="result hidden" id="tabResult">
+    <div class="result-row">
+      <span class="badge gray" id="tabBadge">—</span>
+      <span class="risk-num"  id="tabRisk">—</span>
+    </div>
+    <div class="bar-track"><div class="bar-fill" id="tabBar" style="width:0%"></div></div>
+    <p class="explain" id="tabExplain"></p>
+    <div class="tags" id="tabTags"></div>
+    <div class="actions hidden" id="tabActions">
+      <button class="btn-leave" id="btnLeave">🛡️ Leave Site — Back to Safety</button>
+      <button class="btn-warn"  id="btnWarnPage">⚠ Open Full Warning Screen</button>
+    </div>
+  </div>
+</div>
+
+<!-- Manual scanner -->
+<div class="card">
+  <div class="lbl">Manual URL Scanner</div>
+  <div class="row">
+    <input type="text" id="manInput" placeholder="https://example.com" autocomplete="off">
+    <button class="scan-btn" id="scanBtn">Scan</button>
+  </div>
+  <div class="result hidden" id="manResult">
+    <div class="result-row">
+      <span class="badge gray" id="manBadge">—</span>
+      <span class="risk-num"  id="manRisk">—</span>
+    </div>
+    <div class="bar-track"><div class="bar-fill" id="manBar" style="width:0%"></div></div>
+    <p class="explain" id="manExplain"></p>
+    <div class="tags" id="manTags"></div>
+  </div>
+</div>
+
+<!-- Backend URL config (local or deployed) -->
+<div class="card">
+  <div class="lbl">Backend API Server</div>
+  <div class="row" style="margin-bottom:4px">
+    <input type="text" id="backendInput" placeholder="http://127.0.0.1:5000" autocomplete="off">
+    <button class="save-btn" id="saveBackendBtn">Save</button>
+  </div>
+  <div class="hint" id="backendHint">Use http://127.0.0.1:5000 locally or your deployed server URL.</div>
+</div>
+
+<script src="popup.js"></script>
+</body>
+</html>

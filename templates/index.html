@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Phishing URL Detection</title>
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f6f8;
+            margin: 0;
+            padding: 0;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 750px;
+            margin: 60px auto;
+            background: white;
+            padding: 35px;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.10);
+        }
+
+        h1 {
+            text-align: center;
+            margin-bottom: 8px;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #666;
+            margin-bottom: 30px;
+        }
+
+        input[type="text"] {
+            width: 100%;
+            padding: 14px;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            font-size: 16px;
+        }
+
+        button {
+            width: 100%;
+            margin-top: 15px;
+            padding: 14px;
+            border: none;
+            border-radius: 8px;
+            background: #222;
+            color: white;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #444;
+        }
+
+        .result {
+            margin-top: 30px;
+            padding: 25px;
+            border-radius: 12px;
+            text-align: center;
+            background: #f8f9fa;
+        }
+
+        .phishing {
+            color: #c62828;
+            margin-bottom: 10px;
+        }
+
+        .legitimate {
+            color: #2e7d32;
+            margin-bottom: 10px;
+        }
+
+        .risk {
+            font-size: 24px;
+            font-weight: bold;
+            margin-top: 10px;
+        }
+
+        .explanation {
+            margin-top: 20px;
+            padding: 15px;
+            border-radius: 8px;
+            background: white;
+            color: #444;
+            font-size: 14px;
+            line-height: 1.5;
+            text-align: left;
+        }
+
+        .factors-title {
+            margin-top: 22px;
+            margin-bottom: 12px;
+            font-size: 17px;
+            text-align: left;
+        }
+
+        .factor {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: white;
+            border: 1px solid #e1e1e1;
+            padding: 12px;
+            margin-top: 8px;
+            border-radius: 8px;
+            font-size: 14px;
+        }
+
+        .factor-name {
+            font-weight: bold;
+        }
+
+        .factor-direction {
+            color: #666;
+            text-align: right;
+            margin-left: 10px;
+        }
+
+        .note {
+            margin-top: 25px;
+            font-size: 13px;
+            color: #777;
+            text-align: center;
+            line-height: 1.5;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h1>🔐 Phishing URL Detection</h1>
+
+        <p class="subtitle">
+            Explainable Machine Learning Based URL Analysis
+        </p>
+
+
+        <form method="POST">
+
+            <input
+                type="text"
+                name="url"
+                placeholder="Enter a URL to analyze"
+                value="{{ url }}"
+                required
+            >
+
+            <button type="submit">
+                Analyze URL
+            </button>
+
+        </form>
+
+
+        {% if result %}
+
+        <div class="result">
+
+            {% if result == "Phishing URL" %}
+
+                <h2 class="phishing">
+                    ⚠️ {{ result }}
+                </h2>
+
+            {% else %}
+
+                <h2 class="legitimate">
+                    ✅ {{ result }}
+                </h2>
+
+            {% endif %}
+
+
+            <div class="risk">
+                Risk Score: {{ risk_score }}%
+            </div>
+
+
+            {% if explanation %}
+
+            <div class="explanation">
+
+                💡 <strong>Why?</strong>
+                {{ explanation }}
+
+            </div>
+
+            {% endif %}
+
+
+            {% if factors %}
+
+            <div class="factors-title">
+                <strong>🔎 Key Factors</strong>
+            </div>
+
+
+            {% for factor in factors %}
+
+            <div class="factor">
+
+                <span class="factor-name">
+                    {{ factor.name }}
+                </span>
+
+                <span class="factor-direction">
+                    {{ factor.direction }}
+                </span>
+
+            </div>
+
+            {% endfor %}
+
+            {% endif %}
+
+        </div>
+
+        {% endif %}
+
+
+        <p class="note">
+
+            This system analyzes URL characteristics using a
+            machine-learning model and provides an explainable
+            risk assessment.
+
+            <br>
+
+            Use only authorized URLs for testing.
+
+        </p>
+
+    </div>
+
+</body>
+
+</html>
